@@ -318,3 +318,7 @@ const cardEl=document.getElementById("card");
 new MutationObserver(decorate).observe(cardEl||document.body,cardEl?{childList:true,subtree:true}:{childList:true,subtree:true});
 decorate();requestAnimationFrame(frame);
 })();
+/* Nachtrag: Layout Mobi-Liste & Hinweistext */
+(()=>{const s=document.createElement("style");s.textContent=".ua-mlist .ua-th{grid-area:auto;width:84px;height:84px}.ua-mlist>li{grid-template-columns:84px minmax(0,1fr)}";document.head.appendChild(s);
+  const h=[...document.querySelectorAll("body *")].find(e=>e.children.length===0&&/Mobi-Routine am Morgen abhaken/.test(e.textContent));
+  if(h)h.textContent="Zweite Reihe: Mobi antippen – Übungen ansehen und abhaken.";})();
