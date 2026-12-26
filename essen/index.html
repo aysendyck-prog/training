@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Essen</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#15231f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Essen">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://firestore.googleapis.com https://world.openfoodfacts.org; base-uri 'none'; form-action 'none'">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<div id="bg"><img src="bild.jpg" alt=""></div>
+<main class="w" id="app" hidden>
+<section class="s" id="essen">
+  <div class="sh"><h1>Essen</h1><button class="btn alt" id="teil" type="button"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20a6.500 6.500 0 0 1 13 0M18 8v6M15 11h6"/></svg>Familie einladen</button></div>
+  <div class="seg" id="esTabs" role="tablist" aria-label="Essen"></div>
+  <div id="es-plan" role="tabpanel" aria-labelledby="et-plan"><div class="p">
+    <div class="mh"><h2 id="epT"></h2><button class="ic" data-es="prev" aria-label="Vorige sieben Tage"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><button class="btn alt" data-es="now">Heute</button><button class="ic" data-es="next" aria-label="Nächste sieben Tage"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div>
+    <div class="epa" id="epA"></div><div class="epp" id="epP" hidden></div><div class="kz"><span id="epKl">Kalorien pro Gericht und Person</span><div class="chs" id="epK" role="group" aria-labelledby="epKl"></div></div><p class="none" id="epI"></p><div id="epD"></div></div></div>
+  <div id="es-shop" role="tabpanel" aria-labelledby="et-shop" hidden>
+    <div class="p" id="emP" style="margin-bottom:16px" hidden><h2 id="emT"></h2><div class="mks" id="emL" role="group" aria-label="Markt wählen"></div><div class="mki" id="emI"></div><div class="acts"><span class="hi" id="emS"></span></div><p class="hi" id="emW" role="status" style="margin-top:8px"></p></div>
+    <div class="p" style="margin-bottom:16px"><h2>Selbst eintragen</h2><form class="add zw" id="ehF"><input id="ehI" autocomplete="off" maxlength="600" enterkeyhint="done" placeholder="z. B. 2 Packungen Milch, Klopapier" aria-label="Auf die Einkaufsliste setzen"><button class="btn">Dazu</button></form><p class="hi">Mehrere Sachen mit Komma trennen.</p></div>
+    <div class="eg">
+    <div><div id="esL" style="display:grid;gap:16px"></div><div class="korb" id="esF" hidden></div></div>
+    <div class="vorn">      <div class="p"><h2>Einkauf für</h2><div class="chs" id="ehZ"></div><p class="none" id="ehT" style="margin:12px 0 0;font-size:15px"></p><button class="btn alt" data-es="copy" id="ehC" style="margin-top:14px">Liste kopieren</button></div>
+      <div class="p" id="ehB" hidden></div></div>
+  </div></div>
+  <div id="es-vor" role="tabpanel" aria-labelledby="et-vor" hidden>
+    <div class="p" style="margin-bottom:16px"><h2>Was ist noch da?</h2><div class="sca"><button class="btn" id="evS" type="button"><svg viewBox="0 0 24 24"><path d="M3 8V5h3M18 5h3v3M21 16v3h-3M6 19H3v-3M7 9v6M10 9v6M13.500 9v6M17 9v6"/></svg>Strichcode scannen</button><button class="btn alt" id="evM" type="button" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span id="evMt">Einsprechen</span></button></div><p class="note" id="evH" role="status" hidden></p><form class="add zw" id="evF"><input id="evI" autocomplete="off" maxlength="1500" enterkeyhint="done" placeholder="z. B. 500 g Reis, 6 Eier, Skyr bis 30.12." aria-label="Vorräte eintragen"><button class="btn">Eintragen</button></form><p class="hi">Halt beim Scannen eine Packung nach der anderen vor die Kamera. Beim Tippen mehrere Sachen mit Komma trennen, Menge und Haltbarkeit („bis 30.12.“) sind freiwillig.</p></div>
+    <div class="eg"><div id="evL"></div><div class="nach"><div class="p" id="evB" hidden></div></div></div></div>
+  <div id="es-rez" role="tabpanel" aria-labelledby="et-rez" hidden><div class="p"><div class="rt2"><input id="erQ" type="search" autocomplete="off" placeholder="Gericht oder Zutat suchen" aria-label="Rezepte durchsuchen"><button class="btn" data-es="rnew"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Eigenes Rezept</button></div><div class="chs" id="erF" style="margin-top:12px"></div></div><div class="rg" id="erL"></div></div>
+  <p class="hi" id="esSt" role="status" style="margin-top:12px;text-shadow:0 1px 8px #000"></p>
+</section>
+<p class="hi fuss">Strichcode-Daten: <a href="https://world.openfoodfacts.org">Open Food Facts</a>. Foto: Aniket Doele</p>
+</main>
+<main class="w tor" id="tor" hidden><div class="p"><h1>Essen</h1><p id="torT">Öffne den Einladungslink oder füge ihn hier ein.</p><form id="torF"><input id="torI" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Einladungslink oder Code" placeholder="Einladungslink"><button class="btn">Öffnen</button></form></div></main>
+<div id="esT" popover="manual" role="status"></div>
+<div id="esU" hidden><button data-es="uhr">Timer <b></b></button><button data-es="tstop">Aus</button></div>
+<dialog id="dM" aria-labelledby="dMt"><div id="dMb"></div></dialog>
+<dialog id="dP" aria-labelledby="dPt"><h2 id="dPt" tabindex="-1" autofocus></h2><input id="epQ" type="search" autocomplete="off" placeholder="Gericht suchen oder frei eintragen" aria-label="Gericht suchen oder frei eintragen"><div id="epR"></div><button class="lnk" data-es="close" style="margin:6px 0 14px">Abbrechen</button></dialog>
+<dialog id="dZ" aria-labelledby="dZt"><h2 id="dZt" tabindex="-1" autofocus></h2><form id="zf"><p class="none" id="z-e"></p><div id="z-l"></div><p class="hi" style="margin:12px 0 18px">Stimmt ein Preis nicht, trag den richtigen ein. Er gilt dann für alle Rechnungen.</p><div class="acts"><button class="btn">Speichern</button><button type="button" class="btn alt" data-es="close">Abbrechen</button><button type="button" class="lnk" data-es="zdel">Zurücksetzen</button></div></form></dialog>
+<dialog id="dC" aria-labelledby="dCt"><h2 id="dCt" tabindex="-1" autofocus>Stimmt das so?</h2>
+    <div id="cL"><p class="none">Prüf Namen und Mengen, dann kommt alles in die Vorräte. <span id="cB"></span></p><ul id="cR"></ul><button class="lnk" id="cA">Zeile dazu</button><div class="acts cfuss"><button class="btn" id="cS">Übernehmen</button><button class="btn alt" id="cX">Verwerfen</button></div></div></dialog>
+<dialog id="dB" aria-labelledby="dBt"><h2 id="dBt" tabindex="-1" autofocus>Strichcode scannen</h2><div class="cam"><video id="bV" playsinline muted></video><i></i></div><p class="none" id="bT" role="status"></p><ul class="blist" id="bL"></ul><div class="acts main2"><button class="btn" id="bF">Fertig</button><button class="btn alt" id="bX">Abbrechen</button></div></dialog>
+<dialog id="dF" aria-labelledby="dFt"><h2 id="dFt" tabindex="-1" autofocus>Familie einladen</h2><p class="none">Wer diesen Link hat, sieht und ändert denselben Plan, dieselbe Einkaufsliste und dieselben Vorräte. Schick ihn deshalb nur an Leute, die das dürfen.</p><p class="note" id="fL"></p><p class="none" style="margin-top:14px">Auf dem iPhone: Link in Safari öffnen, auf Teilen tippen und „Zum Home-Bildschirm“ wählen. Dann startet Essen wie eine App.</p><div class="acts main2"><button class="btn" id="fT">Link teilen</button><button class="btn alt" id="fZ">Schließen</button></div></dialog>
+<dialog id="dV" aria-labelledby="dVt"><h2 id="dVt" tabindex="-1" autofocus>Vorrat ändern</h2>
+  <form id="vf" class="v"><label class="f">Was?<input id="v-n" required maxlength="80" autocomplete="off"></label>
+  <div class="two"><label class="f">Menge<input id="v-q" inputmode="decimal" autocomplete="off" maxlength="8" placeholder="offen lassen geht"></label><label class="f">Einheit<select id="v-u"><option value="g">Gramm</option><option value="ml">Milliliter</option><option value="x">Stück</option><option value="Packung">Packungen</option></select></label></div>
+  <div class="two"><label class="f">Wo?<select id="v-p"><option value="K">Kühlschrank</option><option value="T">Tiefkühler</option><option value="V">Vorratsschrank</option></select></label><label class="f">Haltbar bis<input id="v-x" type="date"></label></div>
+  <div class="acts"><button class="btn">Speichern</button><button type="button" class="btn alt" data-es="vdel">Aufgebraucht</button><button type="button" class="lnk" data-es="close">Abbrechen</button></div></form></dialog>
+<dialog id="dR" aria-labelledby="dRt"><h2 id="dRt">Eigenes Rezept</h2>
+  <form id="rf" class="v"><label class="f">Name<input id="r-n" required maxlength="80" autocomplete="off" placeholder="z. B. Omas Kartoffelsuppe"></label>
+  <div class="two"><label class="f">Mengen reichen für<input id="r-per" type="number" min="1" max="20" inputmode="numeric"></label><label class="f">Minuten<input id="r-min" type="number" min="1" max="600" inputmode="numeric"></label></div>
+  <label class="f">Zutaten, eine pro Zeile<textarea id="r-ing" maxlength="3000" placeholder="1 kg Kartoffeln&#10;2 Karotten&#10;Salz"></textarea></label>
+  <label class="f">Schritte, einer pro Zeile<textarea id="r-st" maxlength="5000" placeholder="Kartoffeln schälen und würfeln&#10;20 Min. kochen"></textarea></label>
+  <label class="f">Art<select id="r-art"><option value="topf">Topf</option><option value="pfanne">Pfanne</option><option value="ofen">Ofen</option><option value="nudeln">Nudeln</option><option value="salat">Salat oder Bowl</option><option value="brot">Brot oder Wrap</option></select></label>
+  <label class="f">Kalorien pro Portion<input id="r-kc" type="number" min="0" max="3000" inputmode="numeric" placeholder="leer lassen, dann wird geschätzt"></label>
+  <div class="cks"><label class="sw"><input type="checkbox" id="r-m"><span>Mittags</span></label><label class="sw"><input type="checkbox" id="r-a"><span>Abends</span></label><label class="sw"><input type="checkbox" id="r-d"><span>Gut doppelt zu kochen</span></label></div>
+  <div class="acts"><button class="btn">Speichern</button><button type="button" class="btn alt" data-es="close">Abbrechen</button><button type="button" class="lnk" id="r-del" data-es="rdel">Löschen</button></div></form></dialog>
+<dialog id="dO" aria-labelledby="dOt"><h2 id="dOt" tabindex="-1" autofocus>Essen einstellen</h2>
+  <form id="of" class="v"><div class="two"><label class="f">Personen<input id="o-n" type="number" min="1" max="20" inputmode="numeric"></label><label class="f">Höchstens kochen<select id="o-x"><option value="0">Egal wie lange</option><option value="20">20 Minuten</option><option value="30">30 Minuten</option><option value="45">45 Minuten</option></select></label></div>
+  <div class="cks"><label class="sw"><input type="checkbox" id="o-m"><span>Mittag planen</span></label><label class="sw"><input type="checkbox" id="o-a"><span>Abend planen</span></label></div>
+  <label class="sw"><input type="checkbox" id="o-r"><span>Abends doppelt kochen und die Reste am nächsten Mittag essen</span></label>
+  <label class="sw"><input type="checkbox" id="o-v"><span>Nur vegetarisch</span></label>
+  <label class="f">Zutaten, die ihr nicht mögt<input id="o-no" maxlength="300" autocomplete="off" placeholder="z. B. Pilze, Tofu"></label><p class="cred" style="margin:0">Gerichte damit werden nicht vorgeschlagen. Bei Allergien prüf bitte zusätzlich selbst die Zutaten und Verpackungen.</p>
+  <div class="acts"><button class="btn">Speichern</button><button type="button" class="btn alt" data-es="close">Abbrechen</button></div></form></dialog>
+<script src="lib/firebase-app-compat.js"></script>
+<script src="lib/firebase-firestore-compat.js"></script>
+<script src="verbindung.js"></script>
+<script src="huelle.js"></script>
+<script src="rezepte.js"></script>
+<script src="preise.js"></script>
+<script src="essen.js"></script>
+<script src="scan.js"></script>
+<script src="start.js"></script>
+</body>
+</html>
