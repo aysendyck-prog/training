@@ -127,7 +127,7 @@ function merke(m,l,q,x=""){if(!MK[m]||!l.length)return null;const d=copy(S.price
 const all=()=>[...Object.keys(REZ),...Object.keys(S.recipes)].map(rez).filter(Boolean);
 const noes=c=>String(c.no||"").toLowerCase().split(/[,;\n]+/).map(s=>s.trim()).filter(Boolean);
 function allowed(r,c){if(c.hide[r.id]||(c.veg&&!r.veg))return false;
-  for(const w of noes(c)){const s=w.length>3?w.replace(/(en|n|e|s)$/,""):w;if(s.length>2&&r.n.toLowerCase().includes(s))return false;const wk=keyOf(w);
+  for(const w0 of noes(c)){const w=w0.replace(/[\s-]+/g,"")in A||all().some(q=>q.ing.some(g=>g.n.toLowerCase()===w0.replace(/[\s-]+/g,"")))?w0.replace(/[\s-]+/g,""):w0,s=w.length>3?w.replace(/(en|n|e|s)$/,""):w;if(s.length>2&&r.n.toLowerCase().includes(s))return false;const wk=keyOf(w);
     if(r.ing.some(g=>g.k===wk||s.length>2&&(g.n.toLowerCase().includes(s)||(I[g.k]?.al||[]).some(a=>a.includes(s)))))return false}return true}
 const meal=(d,s)=>S.meals[d]?.[s]||null,title=x=>x.t||rez(x.r)?.n||"Gelöschtes Rezept";
 // Reste zählen nur, solange am Abend davor wirklich dasselbe Gericht steht
